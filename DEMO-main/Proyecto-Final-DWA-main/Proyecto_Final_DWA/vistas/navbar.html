@@ -1,0 +1,70 @@
+<!-- MENU DE BARRA DE NAVEGACION -->
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<!-- Estilos del navbar -->
+<link rel="stylesheet" href="../css/navbar.css">
+
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container-fluid px-4">
+        <!-- Logo a la izquierda -->
+        <a class="navbar-brand" href="../index.html">
+            <i class="bi bi-book"></i> Aula 360
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Elementos principales centrados -->
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">
+                        <i class="bi bi-house me-1"></i>INICIO
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../vistas/menu.html">
+                        <i class="bi bi-book-half me-1"></i>CURSOS
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../vistas/reservaciones.html">
+                        <i class="bi bi-calendar-check me-1"></i>CALENDARIO
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../vistas/perfil.html">
+                        <i class="bi bi-trophy me-1"></i>CERTIFICADOS
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../vistas/readme.html">
+                        <i class="bi bi-info-circle-fill me-1"></i>Acerca de
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- LOGIN y usuario a la derecha -->
+            <div class="d-flex align-items-center">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <!-- ✅ Este es el link que debe ocultarse cuando hay usuario logueado -->
+                        <a class="nav-link" href="../vistas/login.html" id="loginLink">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>LOGIN
+                        </a>
+                    </li>
+                </ul>
+                <!-- ✅ Aquí se mostrará el dropdown con el nombre del usuario -->
+                <div id="userIconContainer" class="ms-2"></div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

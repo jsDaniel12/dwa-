@@ -1,0 +1,87 @@
+:root {
+  --vino: #6B0F1A;     /* VINO FUERTE */
+  --purpura: #31081F;  /* PURPURA FUERTE */
+  --blanco: #f5f5f5;   /* FONDO BLANCO */
+}
+
+body.bg-body {
+  background: linear-gradient(to bottom, var(--vino), #e00e9a);
+  color: #222;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.quiz-title {
+  color: var(--blanco);
+}
+
+.pill {
+  background: #fff;
+  border: 1px solid #6B0F1A;
+  border-radius: 999px;
+  padding: .35rem .6rem;
+}
+
+.card {
+  border-radius: 16px;
+}
+
+.q-card {
+  border: 1px solid #6B0F1A;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fff;
+}
+
+.q-title {
+  font-weight: 700;
+}
+
+.q-sub {
+  font-size: .9rem;
+  opacity: .7;
+}
+
+.option {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: .6rem .8rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  background: #fff;
+}
+
+.option.correct {
+  outline: 2px solid #2a9d8f;
+  background: #f0fffb;
+}
+
+.option.incorrect {
+  outline: 2px solid #c1121f;
+  background: #fff0f0;
+}
+
+.option.disabled {
+  opacity: .75;
+  pointer-events: none;
+}
+
+.badge-correct {
+  background: #2a9d8f;
+}
+
+.badge-incorrect {
+  background: #c1121f;
+}
+
+.btn-vino {
+  background: var(--vino);
+  color: #fff;
+  border: none;
+}
+
+.btn-vino:disabled {
+  opacity: .6;
+}

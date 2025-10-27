@@ -1,0 +1,289 @@
+/* home.css - Aula360 (colores originales) */
+:root{
+  --vino-1: #31081F;
+  --vino-2: #6B0F1A;
+  --bg-soft: #F0F4F3;
+  --accent: #E8DDD4;
+  --text-dark: #333;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, var(--bg-soft) 0%, var(--accent) 50%, var(--bg-soft) 100%);
+  color: var(--text-dark);
+}
+
+/* NAVBAR (tu estilo ya lo controla navbar.html) */
+.container-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* HERO */
+.hero {
+  display:flex;
+  gap: 40px;
+  align-items:center;
+  justify-content:space-between;
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.hero-left{
+  flex:1;
+}
+.hero-right{ flex:0 0 420px; }
+.hero h1{
+  color: var(--vino-2);
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+.hero .sub{
+  color:#5b5b5b;
+  margin-bottom: 18px;
+  line-height:1.4;
+}
+.hero img{
+  width:100%;
+  border-radius:10px;
+  display:block;
+}
+
+.hero-actions { display:flex; gap:12px; align-items:center; margin-top:10px; }
+.btn-primary-cta{
+  background: linear-gradient(45deg,var(--vino-2),var(--vino-1));
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration:none;
+}
+.btn-outline-cta{
+  background:transparent;
+  border: 1px solid var(--vino-2);
+  color: var(--vino-2);
+  padding: 10px 18px;
+  border-radius:8px;
+  text-decoration:none;
+}
+
+/* Stats debajo del hero */
+.stats{
+  display:flex;
+  gap:24px;
+  margin-top:20px;
+}
+.stats div{ text-align:left; }
+.stats strong{ display:block; font-size:1.2rem; color:var(--vino-2); }
+
+/* SECTION COURSES */
+.section-courses{ padding: 40px 0 10px 0; }
+.section-courses h2{ text-align:center; color:var(--vino-2); margin-bottom:24px; font-weight:700; }
+.row-cards{ display:flex; gap:20px; }
+
+/* Course card */
+.card.course{
+  border:none;
+  border-radius: 12px;
+  overflow:hidden;
+}
+.card.course img{ height:180px; object-fit:cover; width:100%; }
+.card.course .card-body{ padding:18px; text-align:center; }
+.btn-card{
+  background: linear-gradient(45deg,var(--vino-2),var(--vino-1));
+  color:#fff;
+  border:none;
+  padding:8px 16px;
+  border-radius:8px;
+}
+
+/* BENEFITS */
+.section-benefits{ padding: 30px 0 70px 0; }
+.grid-benefits{ display:flex; gap:24px; align-items:stretch; justify-content:center; }
+.benefit{
+  background:#fff; padding:20px; border-radius:10px; text-align:center; width:260px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.06);
+}
+.benefit i{ font-size:28px; color:var(--vino-2); margin-bottom:10px }
+.benefit h4{ margin-bottom:6px; color:var(--vino-2) }
+/* ========== NAVBAR Z-INDEX FIX ========== */
+/* Asegurar que el navbar esté siempre encima del chatbot */
+nav, 
+.navbar,
+.navbar-custom,
+#navbar-placeholder,
+header,
+.navbar-expand-lg {
+  position: relative;
+  z-index: 1030 !important;
+}
+
+/* Si tienes un navbar fijo/sticky */
+.navbar-fixed-top,
+.navbar-sticky,
+.fixed-top {
+  z-index: 1030 !important;
+}
+
+/* ========== CHATBOT FLOTANTE ========== */
+
+.chat-fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #6B0F1A, #31081F);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 20px rgba(107, 15, 26, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  z-index: 998;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 20px rgba(107, 15, 26, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(107, 15, 26, 0.6);
+  }
+}
+
+.chat-fab:hover {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 6px 30px rgba(107, 15, 26, 0.6);
+  animation: none;
+}
+
+.chat-fab:active {
+  transform: scale(0.95);
+}
+
+/* Contenedor del iframe del chatbot */
+#chat-iframe-wrap {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  width: 380px;
+  height: 480px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+#chat-iframe-wrap.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8) translateY(20px);
+}
+
+#chat-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.close-iframe {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B0F1A;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+  transition: all 0.2s ease;
+}
+
+.close-iframe:hover {
+  background: #6B0F1A;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  .chat-fab {
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    font-size: 1.3rem;
+  }
+
+  #chat-iframe-wrap {
+    bottom: 0;
+    right: 0;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .close-iframe {
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ========================================
+   ESTILOS PARA BOTÓN DE BIENVENIDA EN HERO
+   Agregar estos estilos a tu archivo home.css
+   ======================================== */
+
+/* Estilo para el botón cuando el usuario está logueado */
+.btn-outline-cta.user-welcome {
+  background: linear-gradient(135deg, #6B0F1A 0%, #8B1520 100%);
+  color: white;
+  border: 2px solid transparent;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-cta.user-welcome:hover {
+  background: linear-gradient(135deg, #8B1520 0%, #AB1930 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(107, 15, 26, 0.4);
+}
+
+.btn-outline-cta.user-welcome i {
+  font-size: 1.1em;
+  vertical-align: middle;
+}
+
+/* Asegurar que el botón normal se vea bien */
+.btn-outline-cta {
+  transition: all 0.3s ease;
+}
+
+.btn-outline-cta:hover {
+  transform: translateY(-2px);
+}

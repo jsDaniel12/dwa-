@@ -1,0 +1,35 @@
+/* css/perfil.css */
+:root{
+  --vino:#6B0F1A;
+  --purpura:#31081F;
+  --blanco:#f5f5f5;
+}
+
+body{ font-family: 'Montserrat', system-ui, sans-serif; color:#222; }
+.card.profile-card{ background: linear-gradient(135deg, var(--purpura), var(--vino)); color:#fff; }
+.pill{ background: rgba(255,255,255,.12); padding:.35rem .6rem; border-radius:999px; }
+.avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:#fff;color:var(--purpura);display:grid;place-items:center;font-weight:800;font-size:1.25rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+.progress-sm{ height:10px; background:rgba(255,255,255,.25); border-radius:999px; overflow:hidden; }
+.progress-bar.overall{ background:#fff; }
+.medals-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap:12px; }
+.medal{
+  background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;text-align:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.06)
+}
+.medal .icon{
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;
+  background: var(--blanco); border: 2px solid var(--vino); color: var(--vino); font-weight:800;
+}
+.course{
+  border:1px solid #eee;border-radius:14px;padding:12px;background:#fff;
+  box-shadow:0 6px 16px rgba(0,0,0,.06)
+}
+.course-title{ font-weight:700;margin:0; }
+.course-sub{ font-size:.9rem; opacity:.7 }
+.course .progress{ height:8px; }
+.course .progress-bar{ background: var(--vino); }
+.badge-complete{ background: var(--vino); }

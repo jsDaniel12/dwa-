@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Asistente Aula360</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/chatbot.css"/>
+</head>
+<body>
+  <div class="chat-root">
+    <header class="chat-header">
+      <div class="title">Aula360 — Asistente</div>
+    </header>
+
+    <div id="chat-messages" class="chat-messages">
+      <!-- Mensaje de bienvenida inicial -->
+      <div class="msg bot">
+        ¡Hola! 👋 Soy el asistente de Aula360. Puedo ayudarte a encontrar cursos, explicar temarios y guiarte con el registro.
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <input id="chat-input" type="text" placeholder="Pregunta algo sobre cursos, inscripciones o temarios..." />
+      <button id="chat-send" class="btn-send"><i class="bi bi-send"></i></button>
+    </div>
+  </div>
+
+  <script type="module">
+    // API Configuration - usando la API key del chatbot funcional
+    const API_KEY = "AIzaSyBO7BsYgl8e53QrOUlHZpIGiRqaGvEyhj8";
+    const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${API_KEY}`;
+
+    const messagesEl = document.getElementById('chat-messages');
+    const inputEl = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+
+    // Historial de conversación para mantener contexto
+    const chatHistory = [];
+
+    // Agregar mensaje inicial al historial
+    chatHistory.push({
+      role: "model",
+      parts: [{ text: "¡Hola! Soy el asistente de Aula360. Puedo ayudarte a encontrar cursos, explicar temarios y guiarte con el registro." }]
+    });
+
+    function appendMessage(text, role = 'bot') {
+      const div = document.createElement('div');
+      div.className = role === 'user' ? 'msg user' : 'msg bot';
+      div.innerText = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    async function sendMessage() {
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      // Mostrar mensaje del usuario
+      appendMessage(text, 'user');
+      inputEl.value = '';
+
+      // Agregar mensaje del usuario al historial
+      chatHistory.push({
+        role: "user",
+        parts: [{ text: text }]
+      });
+
+      // Mostrar indicador de "pensando"
+      const thinkingMsg = appendMessage('Pensando...', 'bot');
+
+      try {
+        // Hacer petición a la API de Gemini
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: chatHistory
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error?.message || 'Error en la API');
+        }
+
+        // Extraer respuesta del bot
+        const botReply = data.candidates[0].content.parts[0].text
+          .replace(/\*\*(.*?)\*\*/g, "$1")
+          .trim();
+
+        // Reemplazar "Pensando..." con la respuesta real
+        thinkingMsg.innerText = botReply;
+
+        // Agregar respuesta del bot al historial
+        chatHistory.push({
+          role: "model",
+          parts: [{ text: botReply }]
+        });
+
+      } catch (error) {
+        console.error('Error:', error);
+        thinkingMsg.innerText = 'Lo siento, hubo un error al conectar con el asistente. Por favor intenta de nuevo.';
+        thinkingMsg.style.color = '#ff0000';
+      }
+    }
+
+    // Event listeners
+    sendBtn.addEventListener('click', sendMessage);
+    inputEl.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
